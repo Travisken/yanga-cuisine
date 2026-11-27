@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -46 676 252" role="img" aria-label="Yanga Cuisine">
+<title>Yanga Cuisine (provisional wordmark traced from Instagram)</title>
+<g fill="none" stroke="#FFFFFF" stroke-width="38">
+<path d="M18 10 L60 105"/><path d="M104 10 L38 156"/>
+<circle cx="190" cy="70" r="41"/><path d="M231 10 V130"/>
+<path d="M289 66 A36 36 0 0 1 361 66 M289 10 V130 M361 66 V130"/>
+<circle cx="460" cy="70" r="41"/><path d="M501 10 V150"/>
+<circle cx="600" cy="70" r="41"/><path d="M641 10 V130"/>
+</g>
+<path fill="#FFFFFF" d="M418 -38 H480 L470 -16 H418 Z M10 -38 H72 L62 -16 H10 Z"/>
+<path fill="#FFFFFF" d="M62 198 L88 138 H520 V198 Z"/>
+<g fill="none" stroke="#1E0404" stroke-width="5" stroke-linejoin="bevel"><path d="M187 158 C184 153 170 152 170 167 C170 182 184 180 187 175"/><path d="M208 154 V168 A8.5 8.5 0 0 0 225 168 V154"/><path d="M254 154 V180"/><path d="M300 158 C295 152 284 154 284 161 C284 169 300 166 300 174 C300 182 287 182 283 176"/><path d="M330 154 V180"/><path d="M360 180 V154 L376 180 V154"/><path d="M414 157 H398 V177 H414 M398 167 H411"/></g>
+</svg>

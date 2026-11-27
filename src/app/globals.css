@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/*
+  Yanga Cuisine design tokens.
+  Hex values are sampled by eye from Instagram screenshots and are PROVISIONAL.
+  Replace them here once the official logo/brand palette is supplied.
+*/
+:root {
+  /* Brand */
+  --brand-primary: #6b0f0f;      /* oxblood, top of Instagram backgrounds */
+  --brand-secondary: #1e0404;    /* near-black red, bottom of backgrounds */
+  --brand-accent: #d93a3a;       /* signal red, "MENU" lettering */
+  --brand-accent-text: #ee6a6a;  /* lighter red for small text on dark backgrounds (contrast 6.4:1) */
+
+  /* Surfaces */
+  --bg-main: #1e0404;
+  --bg-secondary: #2a0707;
+  --surface: #351010;
+  --surface-light: #ede9e4;      /* price tags, product cards */
+  --frame: #5c0d0d;
+
+  /* Text */
+  --text-main: #ede9e4;
+  --text-muted: #b9a9a3;
+  --text-on-light: #2a0707;
+
+  --border: rgb(237 233 228 / 0.14);
+
+  /* Status */
+  --success: #3f9d6b;
+  --warning: #d9a13a;
+  --error: #ef5b5b;
+
+  /* Shape: one radius scale, used consistently */
+  --radius-sm: 0.5rem;   /* inputs, chips, price tags */
+  --radius-md: 1rem;     /* cards, modals */
+  --radius-lg: 1.75rem;  /* image frames, hero media */
+
+  /* Layout */
+  --page-pad: clamp(1rem, 4vw, 3rem);
+  --container: 80rem;
+  --section-y: clamp(4rem, 9vw, 8rem);
+}
+
+@theme inline {
+  --color-brand: var(--brand-primary);
+  --color-brand-deep: var(--brand-secondary);
+  --color-accent: var(--brand-accent);
+  --color-accent-text: var(--brand-accent-text);
+  --color-main: var(--bg-main);
+  --color-alt: var(--bg-secondary);
+  --color-surface: var(--surface);
+  --color-paper: var(--surface-light);
+  --color-frame: var(--frame);
+  --color-ink: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-on-paper: var(--text-on-light);
+  --color-line: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg-main);
+}
+
+body {
+  background: linear-gradient(180deg, var(--brand-primary) 0%, var(--bg-main) 70%) fixed;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Signature device: topographic contour lines */
+.contour-bg {
+  position: relative;
+  isolation: isolate;
+}
+.contour-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/brand/contour.svg") center / cover no-repeat;
+  pointer-events: none;
+}
+
+/* Display type: very heavy, tight, as in the "Rice Dishes" slide */
+.display {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  font-size: clamp(2.75rem, 9vw, 7.5rem);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dialog transitions (opacity + scale only, so they never fight positioning transforms) */
+@keyframes dialog-in { from { opacity: 0; scale: 0.97; } to { opacity: 1; scale: 1; } }
+@keyframes dialog-out { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 0.97; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+.dialog-overlay[data-state="open"] { animation: fade-in 180ms ease-out; }
+.dialog-overlay[data-state="closed"] { animation: fade-out 140ms ease-in; }
+.dialog-content[data-state="open"] { animation: dialog-in 200ms ease-out; }
+.dialog-content[data-state="closed"] { animation: dialog-out 140ms ease-in; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Admin: a light working surface that reuses the same semantic tokens, re-valued for this scope */
+.admin-root {
+  --bg-main: #f6f3f1;
+  --bg-secondary: #ece7e4;
+  --surface: #ffffff;
+  --text-main: #1f1716;
+  --text-muted: #6d605c;
+  --border: rgb(31 23 22 / 0.14);
+  /* Status colours re-valued so text on light surfaces passes 4.5:1 */
+  --error: #c62828;
+  --success: #1b7a4a;
+  --warning: #8a5a00;
+  --brand-accent-text: #a82424;
+  background: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+@keyframes drawer-in { from { translate: -100% 0; } to { translate: 0 0; } }
+@keyframes drawer-out { from { translate: 0 0; } to { translate: -100% 0; } }
+.drawer-content[data-state="open"] { animation: drawer-in 220ms ease-out; }
+.drawer-content[data-state="closed"] { animation: drawer-out 160ms ease-in; }
+@keyframes slide-right-in { from { translate: 100% 0; } to { translate: 0 0; } }
+@keyframes slide-right-out { from { translate: 0 0; } to { translate: 100% 0; } }
+.drawer-right[data-state="open"] { animation: slide-right-in 220ms ease-out; }
+.drawer-right[data-state="closed"] { animation: slide-right-out 160ms ease-in; }

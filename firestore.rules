@@ -1,0 +1,33 @@
+rules_version = '2';
+
+// All writes go through trusted server code (Firebase Admin SDK), which bypasses these rules.
+// The rules therefore deny every client write and only allow narrowly scoped reads.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isStaff() {
+      return request.auth != null
+        && request.auth.token.role in ['SUPER_ADMIN', 'ADMIN', 'EDITOR', 'ORDER_MANAGER'];
+    }
+    function isManager() {
+      return request.auth != null && request.auth.token.role in ['SUPER_ADMIN', 'ADMIN'];
+    }
+
+    // Published website content
+    match /products/{id}   { allow read: if resource.data.isActive == true || isStaff(); allow write: if false; }
+    match /categories/{id} { allow read: if resource.data.isActive == true || isStaff(); allow write: if false; }
+    match /settings/{id}   { allow read: if true; allow write: if false; }
+    match /homepage/{id}   { allow read: if true; allow write: if false; }
+    match /gallery/{id}    { allow read: if resource.data.isActive == true || isStaff(); allow write: if false; }
+    match /testimonials/{id} { allow read: if resource.data.isActive == true || isStaff(); allow write: if false; }
+    match /media/{id}      { allow read: if isStaff(); allow write: if false; }
+
+    // Private operational data
+    match /orders/{id}     { allow read: if isStaff(); allow write: if false; }
+    match /messages/{id}   { allow read: if isStaff(); allow write: if false; }
+    match /admins/{uid}    { allow read: if request.auth != null && (request.auth.uid == uid || isManager()); allow write: if false; }
+    match /auditLogs/{id}  { allow read: if request.auth != null && request.auth.token.role == 'SUPER_ADMIN'; allow write: if false; }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}

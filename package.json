@@ -8,11 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "node --env-file=.env.local --import tsx scripts/seed.ts",
-    "create-admin": "node --env-file=.env.local --import tsx scripts/create-admin.ts",
-    "overrides": {
-      "jwks-rsa": {
-        "jose": "4.15.9"
-      }
+    "create-admin": "node --env-file=.env.local --import tsx scripts/create-admin.ts"
+  },
+  "overrides": {
+    "jwks-rsa": {
+      "jose": "4.15.9"
     }
   },
   "dependencies": {

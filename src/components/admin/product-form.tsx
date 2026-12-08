@@ -39,7 +39,7 @@ interface FormValues {
 }
 
 const control = "w-full rounded-sm border bg-surface px-3 py-2.5 text-sm";
-const card = "space-y-5 rounded-md border border-line bg-surface p-5 md:p-6";
+const card = "space-y-5 rounded-sm border border-line bg-surface p-5 md:p-6";
 
 function Field({ label, error, hint, children, htmlFor }: { label: string; error?: string; hint?: string; children: React.ReactNode; htmlFor: string }) {
   return (
@@ -243,7 +243,7 @@ export function ProductForm({ product, categories, nextOrder }: { product: Produ
         </label>
       </section>
 
-      <div className="sticky bottom-0 -mx-4 flex justify-end gap-3 border-t border-line bg-main/95 px-4 py-4 backdrop-blur md:mx-0 md:rounded-md md:border">
+      <div className="sticky bottom-0 -mx-4 flex justify-end gap-3 border-t border-line bg-main/95 px-4 py-4 backdrop-blur md:mx-0 md:rounded-sm md:border">
         <Link href="/admin/products" className="rounded-sm border border-line px-5 py-2.5 text-sm font-semibold hover:bg-alt">Cancel</Link>
         <button type="submit" disabled={saving} className="rounded-sm bg-accent px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand disabled:opacity-60">
           {saving ? "Saving…" : product ? "Save changes" : "Create product"}

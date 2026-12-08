@@ -24,7 +24,7 @@ export function ProductModal({ product, whatsappNumber, onClose }: ProductModalP
     <Dialog.Root open={product !== null} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
         <Dialog.Overlay className="dialog-overlay fixed inset-0 z-50 bg-black/70" />
-        <Dialog.Content className="dialog-content fixed inset-0 z-50 flex flex-col overflow-hidden bg-paper text-on-paper md:inset-auto md:left-1/2 md:top-1/2 md:max-h-[88vh] md:w-[min(92vw,56rem)] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-md">
+        <Dialog.Content className="dialog-content fixed inset-0 z-50 flex flex-col overflow-hidden border border-paper-edge bg-paper text-on-paper md:inset-auto md:left-1/2 md:top-1/2 md:max-h-[88vh] md:w-[min(92vw,56rem)] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-sm">
           {product && <ModalBody key={product.id} product={product} whatsappNumber={whatsappNumber} />}
         </Dialog.Content>
       </Dialog.Portal>
@@ -202,7 +202,7 @@ function ModalBody({ product, whatsappNumber }: { product: Product; whatsappNumb
               target="_blank"
               rel="noopener noreferrer"
               onClick={recordEnquiry}
-              className="rounded-sm bg-brand px-6 py-3.5 font-semibold text-ink transition-colors hover:bg-accent"
+              className="rounded-sm bg-brand px-6 py-3.5 font-semibold text-on-brand transition-colors hover:bg-accent"
             >
               Order on WhatsApp
             </a>

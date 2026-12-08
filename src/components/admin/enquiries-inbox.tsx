@@ -65,7 +65,7 @@ function OrderPanel({ order, onClose }: { order: AdminOrder; onClose: () => void
     <Dialog.Root open onOpenChange={(o) => !o && !saving && onClose()}>
       <Dialog.Portal>
         <Dialog.Overlay className="dialog-overlay fixed inset-0 z-50 bg-black/60" />
-        <Dialog.Content className="drawer-right admin-root fixed inset-y-0 right-0 z-50 flex w-full max-w-lg flex-col !min-h-0 border-l border-line shadow-xl">
+        <Dialog.Content className="drawer-right bg-main text-ink fixed inset-y-0 right-0 z-50 flex w-full max-w-lg flex-col !min-h-0 border-l border-line shadow-xl">
           <div className="flex items-start justify-between gap-3 border-b border-line p-5">
             <div>
               <Dialog.Title className="text-xl font-bold">Order enquiry</Dialog.Title>
@@ -162,7 +162,7 @@ function MessagePanel({ message, onClose }: { message: AdminMessage; onClose: ()
     <Dialog.Root open onOpenChange={(o) => !o && !busy && onClose()}>
       <Dialog.Portal>
         <Dialog.Overlay className="dialog-overlay fixed inset-0 z-50 bg-black/60" />
-        <Dialog.Content className="dialog-content admin-root fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[min(94vw,34rem)] -translate-x-1/2 -translate-y-1/2 !min-h-0 overflow-y-auto rounded-md border border-line p-6 shadow-xl">
+        <Dialog.Content className="dialog-content bg-main text-ink fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[min(94vw,34rem)] -translate-x-1/2 -translate-y-1/2 !min-h-0 overflow-y-auto rounded-sm border border-line p-6 shadow-xl">
           <Dialog.Title className="text-xl font-bold">{message.subject}</Dialog.Title>
           <Dialog.Description className="mt-1 text-sm text-muted">
             From {message.name} · {message.contact} · <span suppressHydrationWarning>{when(message.createdAt)}</span>
@@ -268,14 +268,14 @@ export function EnquiriesInbox({ orders, messages }: { orders: AdminOrder[]; mes
       </div>
 
       {(tab === "orders" ? orders.length : messages.length) === 0 ? (
-        <div className="rounded-md border border-line bg-surface p-10 text-center">
+        <div className="rounded-sm border border-line bg-surface p-10 text-center">
           <p className="text-lg font-semibold">{tab === "orders" ? "No order enquiries yet" : "No messages yet"}</p>
           <p className="mt-1 text-muted">{tab === "orders" ? "They appear here when customers tap Order on WhatsApp from the menu." : "They appear here when someone uses the Contact form."}</p>
         </div>
       ) : list.length === 0 ? (
-        <p className="rounded-md border border-line bg-surface p-10 text-center text-muted">Nothing matches these filters.</p>
+        <p className="rounded-sm border border-line bg-surface p-10 text-center text-muted">Nothing matches these filters.</p>
       ) : (
-        <div className="overflow-x-auto rounded-md border border-line bg-surface">
+        <div className="overflow-x-auto rounded-sm border border-line bg-surface">
           {tab === "orders" ? (
             <table className="w-full min-w-[44rem] text-left text-sm">
               <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">

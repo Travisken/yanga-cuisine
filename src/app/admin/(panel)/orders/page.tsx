@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { EnquiriesInbox } from "@/components/admin/enquiries-inbox";
 import { requireAdmin } from "@/lib/auth/session";
 import { listMessages, listOrders } from "@/services/admin-orders";
+import { AdminPageHeader } from "@/components/admin/page-header";
 
 export const metadata: Metadata = { title: "Orders & enquiries" };
 
@@ -11,10 +12,7 @@ export default async function OrdersPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Orders &amp; enquiries</h1>
-        <p className="mt-1 text-muted">Requests from the menu and messages from the Contact form. An enquiry is not an order until you confirm it with the customer.</p>
-      </div>
+      <AdminPageHeader title="Orders &amp; enquiries" description="Requests from the menu and messages from the Contact form. An enquiry is not an order until you confirm it with the customer." />
       <EnquiriesInbox orders={orders} messages={messages} />
     </div>
   );

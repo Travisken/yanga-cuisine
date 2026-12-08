@@ -68,14 +68,14 @@ export function AuditLogTable({ rows }: { rows: AuditRow[] }) {
       </div>
 
       {rows.length === 0 ? (
-        <div className="rounded-md border border-line bg-surface p-10 text-center">
+        <div className="rounded-sm border border-line bg-surface p-10 text-center">
           <p className="text-lg font-semibold">Nothing recorded yet</p>
           <p className="mt-1 text-muted">Sign-ins and every change made in this dashboard appear here.</p>
         </div>
       ) : filtered.length === 0 ? (
-        <p className="rounded-md border border-line bg-surface p-10 text-center text-muted">Nothing matches these filters.</p>
+        <p className="rounded-sm border border-line bg-surface p-10 text-center text-muted">Nothing matches these filters.</p>
       ) : (
-        <div className="overflow-x-auto rounded-md border border-line bg-surface">
+        <div className="overflow-x-auto rounded-sm border border-line bg-surface">
           <table className="w-full min-w-[48rem] text-left text-sm">
             <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
               <tr><th className="px-4 py-3 font-semibold">When</th><th className="px-4 py-3 font-semibold">Who</th><th className="px-4 py-3 font-semibold">Action</th><th className="px-4 py-3 font-semibold">Details</th></tr>

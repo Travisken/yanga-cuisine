@@ -78,14 +78,14 @@ export function ProductsTable({ products, categories }: { products: Product[]; c
       </div>
 
       {products.length === 0 ? (
-        <div className="rounded-md border border-line bg-surface p-10 text-center">
+        <div className="rounded-sm border border-line bg-surface p-10 text-center">
           <p className="text-lg font-semibold">No products yet</p>
           <p className="mt-1 text-muted">Add your first product, or run <code>npm run seed</code> to load the provisional menu.</p>
         </div>
       ) : filtered.length === 0 ? (
-        <p className="rounded-md border border-line bg-surface p-10 text-center text-muted">No products match these filters.</p>
+        <p className="rounded-sm border border-line bg-surface p-10 text-center text-muted">No products match these filters.</p>
       ) : (
-        <div className="overflow-x-auto rounded-md border border-line bg-surface">
+        <div className="overflow-x-auto rounded-sm border border-line bg-surface">
           <table className="w-full min-w-[56rem] text-left text-sm">
             <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
               <tr>

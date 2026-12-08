@@ -9,6 +9,7 @@ const FOLDERS = {
   homepage: "yanga-cuisine/homepage",
   gallery: "yanga-cuisine/gallery",
   testimonials: "yanga-cuisine/testimonials",
+  announcements: "yanga-cuisine/announcements",
 } as const;
 const FORMATS = { image: "jpg,jpeg,png,webp,avif", video: "mp4,webm,mov" } as const;
 

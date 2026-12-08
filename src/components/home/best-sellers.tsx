@@ -9,7 +9,7 @@ export function BestSellers({ products, whatsappNumber }: { products: Product[];
   if (items.length === 0) return null;
 
   return (
-    <section className="px-[var(--page-pad)] py-[var(--section-y)]" aria-labelledby="favourites-heading">
+    <section className="cv-auto px-[var(--page-pad)] py-[var(--section-y)]" aria-labelledby="favourites-heading">
       <div className="mx-auto max-w-[var(--container)]">
         <div className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <h2 id="favourites-heading" className="text-4xl font-bold tracking-tight md:text-5xl">
@@ -25,7 +25,7 @@ export function BestSellers({ products, whatsappNumber }: { products: Product[];
         <div className="mt-10 text-center">
           <Link
             href="/menu"
-            className="inline-block rounded-sm bg-white text-brand-deep px-6 py-3.5 font-semibold transition-colors hover:bg-ink hover:text-brand"
+            className="inline-block rounded-sm bg-inverse px-6 py-3.5 font-semibold text-on-inverse transition-colors hover:bg-accent hover:text-white"
           >
             View full menu
           </Link>

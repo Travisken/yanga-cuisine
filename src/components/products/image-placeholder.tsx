@@ -4,10 +4,11 @@ import { cn } from "@/lib/utils";
 export function ImagePlaceholder({ label, className }: { label?: string; className?: string }) {
   return (
     <div
+      data-theme="dark"
       role="img"
       aria-label={label ? `${label}: photo coming soon` : "Photo coming soon"}
       className={cn(
-        "contour-bg flex items-center justify-center bg-gradient-to-br from-brand to-brand-deep text-center",
+        "contour-bg flex items-center justify-center bg-gradient-to-br from-brand to-brand-deep text-center text-ink",
         className,
       )}
     >

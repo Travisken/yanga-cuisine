@@ -17,7 +17,7 @@ export function ConfirmDialog({ open, title, description, confirmLabel, pending,
     <Dialog.Root open={open} onOpenChange={(o) => !o && !pending && onCancel()}>
       <Dialog.Portal>
         <Dialog.Overlay className="dialog-overlay fixed inset-0 z-50 bg-black/60" />
-        <Dialog.Content className="dialog-content admin-root fixed left-1/2 top-1/2 z-50 w-[min(92vw,26rem)] -translate-x-1/2 -translate-y-1/2 !min-h-0 rounded-md border border-line p-6 shadow-xl">
+        <Dialog.Content className="dialog-content bg-main text-ink fixed left-1/2 top-1/2 z-50 w-[min(92vw,26rem)] -translate-x-1/2 -translate-y-1/2 !min-h-0 rounded-sm border border-line p-6 shadow-xl">
           <Dialog.Title className="text-lg font-bold">{title}</Dialog.Title>
           <Dialog.Description className="mt-2 text-sm text-muted">{description}</Dialog.Description>
           <div className="mt-6 flex justify-end gap-3">

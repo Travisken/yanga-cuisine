@@ -42,3 +42,15 @@
 - Review Admin → Audit logs periodically.
 - Add a shared rate limiter if the Contact form or ordering is abused.
 - Keep dependencies updated (`npm outdated`) and rotate the Firebase service-account key if it was ever shared.
+
+
+## Added in the performance / theme update
+
+- [ ] Copy `.env.example` to `.env.local` (and add the same values on the host). Set `NEXT_PUBLIC_SITE_URL` to the real https address.
+- [ ] Deploy the Firestore changes: `firebase deploy --only firestore` (new `announcements` rules and index for **Banners & events**).
+- [ ] Add `public/brand/logo.svg` (white) **and** `public/brand/logo-light.svg` (dark) when the real logo arrives. Both are provisional traces.
+- [ ] Open the site in both **Dark** and **Light** mode (toggle in the header) and check the real photos. `DEFAULT_THEME` in `src/lib/theme.ts` decides what first-time visitors see (`"dark"`, `"light"` or `"system"`).
+- [ ] Videos must be **MP4 (H.264)**, under ~2 MB, each with a poster image. Keep the original large files outside `public/`.
+- [ ] After deploying, run PageSpeed Insights on `/`, `/menu`, `/about`. Submit `/sitemap.xml` in Google Search Console.
+- [ ] Test the site on a throttled connection (Chrome DevTools > Network > Slow 4G) and once with the network off after visiting a page (offline page).
+- [ ] If you change `public/sw.js`, bump `VERSION` inside it so every visitor gets the update.

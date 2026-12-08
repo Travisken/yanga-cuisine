@@ -57,6 +57,7 @@ export interface SiteSettings {
   tiktokUrl?: string;
   address: string;
   mapsUrl?: string;
+  mapEmbedUrl: string;
   openingHours: { label: string; hours: string }[];
   deliveryInfo: string;
   seoTitle?: string;
@@ -108,4 +109,34 @@ export interface Testimonial {
   nameApproved: boolean;
   isActive: boolean;
   displayOrder: number;
+}
+
+export type AnnouncementType = "event" | "tickets" | "sale" | "news";
+export type AnnouncementCtaMode = "none" | "link" | "whatsapp";
+
+/** A banner the admin manages: shown in the slim bar at the top of the site and/or in "What's on" on the homepage. */
+export interface Announcement {
+  id: string;
+  type: AnnouncementType;
+  title: string;
+  message: string;
+  ctaMode: AnnouncementCtaMode;
+  ctaLabel: string;
+  /** Page like /menu or a full https link. Used when ctaMode is "link". */
+  ctaHref: string;
+  imageUrl: string;
+  /** ISO date-time of the event itself, if it is one. */
+  eventAt: string | null;
+  venue: string;
+  /** Short note such as "₦5,000 per ticket" or "20% off all rice". */
+  priceNote: string;
+  /** Optional window in which the banner is visible (ISO). */
+  startsAt: string | null;
+  endsAt: string | null;
+  showInBar: boolean;
+  showOnHome: boolean;
+  isActive: boolean;
+  displayOrder: number;
+  /** Last-updated time in ms. Changing it makes a dismissed bar show again. */
+  rev: number;
 }

@@ -73,7 +73,7 @@ function GalleryDialog({ editing, nextOrder, onClose }: { editing: AdminGalleryI
     <Dialog.Root open onOpenChange={(o) => !o && !saving && onClose()}>
       <Dialog.Portal>
         <Dialog.Overlay className="dialog-overlay fixed inset-0 z-50 bg-black/60" />
-        <Dialog.Content className="dialog-content admin-root fixed left-1/2 top-1/2 z-50 max-h-[92vh] w-[min(94vw,32rem)] -translate-x-1/2 -translate-y-1/2 !min-h-0 overflow-y-auto rounded-md border border-line p-6 shadow-xl">
+        <Dialog.Content className="dialog-content bg-main text-ink fixed left-1/2 top-1/2 z-50 max-h-[92vh] w-[min(94vw,32rem)] -translate-x-1/2 -translate-y-1/2 !min-h-0 overflow-y-auto rounded-sm border border-line p-6 shadow-xl">
           <Dialog.Title className="text-xl font-bold">{editing ? "Edit gallery item" : "Add to gallery"}</Dialog.Title>
           <Dialog.Description className="mt-1 text-sm text-muted">Photos and short videos of your food, kitchen and customers.</Dialog.Description>
           <form onSubmit={submit} noValidate className="mt-5 space-y-4">
@@ -166,14 +166,14 @@ export function GalleryManager({ items }: { items: AdminGalleryItem[] }) {
       </div>
 
       {items.length === 0 ? (
-        <div className="rounded-md border border-line bg-surface p-10 text-center">
+        <div className="rounded-sm border border-line bg-surface p-10 text-center">
           <p className="text-lg font-semibold">The gallery is empty</p>
           <p className="mt-1 text-muted">Add real photos and videos of your food. Only visible items appear on the website.</p>
         </div>
       ) : (
         <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
           {items.map((i) => (
-            <li key={i.id} className={cn("overflow-hidden rounded-md border border-line bg-surface", !i.isActive && "opacity-60")}>
+            <li key={i.id} className={cn("overflow-hidden rounded-sm border border-line bg-surface", !i.isActive && "opacity-60")}>
               <div className="relative aspect-square bg-alt">
                 <Image src={i.type === "video" ? (i.poster ?? i.src) : i.src} alt={i.alt} fill sizes="(min-width:1024px) 16rem, 50vw" className="object-cover" />
                 {i.type === "video" && <span className="absolute inset-0 flex items-center justify-center bg-black/30"><Play className="size-8 fill-white text-white" aria-hidden /></span>}

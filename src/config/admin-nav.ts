@@ -2,7 +2,7 @@ import type { Permission } from "@/lib/permissions";
 
 export type NavIcon =
   | "overview" | "products" | "categories" | "media" | "homepage"
-  | "gallery" | "testimonials" | "orders" | "settings" | "admins" | "audit";
+  | "gallery" | "testimonials" | "announcements" | "orders" | "settings" | "admins" | "audit";
 
 export interface AdminNavItem {
   label: string;
@@ -20,6 +20,7 @@ export const adminNav: AdminNavItem[] = [
   { label: "Homepage", href: "/admin/homepage", icon: "homepage", permission: "content.manage", built: true },
   { label: "Gallery", href: "/admin/gallery", icon: "gallery", permission: "content.manage", built: true },
   { label: "Testimonials", href: "/admin/testimonials", icon: "testimonials", permission: "content.manage", built: true },
+  { label: "Banners & events", href: "/admin/announcements", icon: "announcements", permission: "content.manage", built: true },
   { label: "Orders & enquiries", href: "/admin/orders", icon: "orders", permission: "orders.manage", built: true },
   { label: "Business settings", href: "/admin/settings", icon: "settings", permission: "settings.manage", built: true },
   { label: "Administrators", href: "/admin/administrators", icon: "admins", permission: "admins.manage", built: true },

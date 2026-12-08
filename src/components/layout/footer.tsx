@@ -5,7 +5,7 @@ import type { Category, SiteSettings } from "@/types";
 
 export function Footer({ settings, categories }: { settings: SiteSettings; categories: Category[] }) {
   return (
-    <footer className="border-t border-line bg-brand-deep">
+    <footer data-theme="dark" className="cv-auto border-t border-line bg-brand-deep text-ink">
       <div className="mx-auto grid max-w-[var(--container)] gap-10 px-[var(--page-pad)] py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4">
           <Logo className="h-14" />

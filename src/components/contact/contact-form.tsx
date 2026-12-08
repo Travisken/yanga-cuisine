@@ -3,11 +3,13 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Send } from "lucide-react";
 import { contactSchema, type ContactInput } from "@/lib/validations/contact";
 import { submitContact } from "@/actions/contact";
 import { cn } from "@/lib/utils";
 
-const field = "w-full rounded-sm border bg-surface px-3 py-3 text-sm placeholder:text-muted disabled:opacity-60";
+const field =
+  "w-full border-0 border-b bg-transparent px-0 py-3 text-sm text-ink placeholder:text-muted focus:border-b-2 focus:border-accent-text focus:outline-none disabled:opacity-60";
 
 export function ContactForm() {
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(null);
@@ -31,19 +33,20 @@ export function ContactForm() {
     }
   }
 
-  const rows: { name: keyof ContactInput; label: string; type?: string; multiline?: boolean }[] = [
-    { name: "name", label: "Name" },
-    { name: "contact", label: "Email or phone number" },
-    { name: "subject", label: "Subject" },
-    { name: "message", label: "Message", multiline: true },
+  const rows: { name: keyof ContactInput; label: string; placeholder: string; multiline?: boolean }[] = [
+    { name: "name", label: "Full name", placeholder: "Your name" },
+    { name: "contact", label: "Email or phone number", placeholder: "How can we reach you?" },
+    { name: "subject", label: "Subject", placeholder: "What is this about?" },
+    { name: "message", label: "Message", placeholder: "Tell us what you need", multiline: true },
   ];
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
       {rows.map((r) => {
         const err = errors[r.name]?.message;
         const common = {
           id: r.name,
+          placeholder: r.placeholder,
           disabled: isSubmitting,
           "aria-invalid": err ? true : undefined,
           "aria-describedby": err ? `${r.name}-error` : undefined,
@@ -52,8 +55,8 @@ export function ContactForm() {
         };
         return (
           <div key={r.name}>
-            <label htmlFor={r.name} className="mb-1.5 block text-sm font-semibold">{r.label}</label>
-            {r.multiline ? <textarea rows={5} {...common} /> : <input type="text" {...common} />}
+            <label htmlFor={r.name} className="block text-xs font-semibold uppercase tracking-wider text-muted">{r.label}</label>
+            {r.multiline ? <textarea rows={4} {...common} /> : <input type="text" {...common} className={cn(field, err ? "border-error" : "border-line")} />}
             {err && <p id={`${r.name}-error`} className="mt-1 text-sm text-error">{err}</p>}
           </div>
         );
@@ -61,9 +64,10 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="rounded-sm bg-accent px-6 py-3.5 font-semibold text-white transition-colors hover:bg-ink hover:text-brand disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-sm bg-accent px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-inverse hover:text-on-inverse disabled:opacity-60"
       >
-        {isSubmitting ? "Sending…" : "Send message"}
+        <Send className="size-4" aria-hidden />
+        {isSubmitting ? "Sending…" : "Send a message"}
       </button>
       {status && (
         <p role="status" className={cn("rounded-sm border px-4 py-3 text-sm", status.ok ? "border-success text-success" : "border-error text-error")}>

@@ -7,8 +7,8 @@ import { defaultHomepage } from "@/config/homepage";
 import { settingsDocSchema } from "@/lib/validations/content";
 import { homepageDocSchema } from "@/lib/validations/homepage";
 import { galleryItems as fallbackGallery } from "@/data/gallery";
-import { mapCategory, mapGalleryItem, mapProduct, mapTestimonial } from "./mappers";
-import type { Category, GalleryItem, HomepageContent, Product, SiteSettings, Testimonial } from "@/types";
+import { mapAnnouncement, mapCategory, mapGalleryItem, mapProduct, mapTestimonial } from "./mappers";
+import type { Announcement, Category, GalleryItem, HomepageContent, Product, SiteSettings, Testimonial } from "@/types";
 
 /*
   Public content reads. Source of truth is Firestore once credentials are set.
@@ -100,4 +100,22 @@ export async function getTestimonials(): Promise<Testimonial[]> {
   if (!db) return [];
   const snap = await db.collection("testimonials").where("isActive", "==", true).orderBy("displayOrder").get();
   return snap.docs.flatMap((doc) => mapTestimonial(doc.id, doc.data()) ?? []);
+}
+
+/**
+ * Banners the admin has switched on. Never falls back to sample content: with none, nothing appears.
+ * The schedule (start/end) is applied in the browser (see use-live-announcements.ts) so a banner appears and
+ * disappears on time without waiting for this cache to refresh. `generatedAt` is the moment this list was
+ * read, used for the first server render so the page and the browser agree.
+ */
+export async function getAnnouncements(): Promise<{ items: Announcement[]; generatedAt: number }> {
+  "use cache";
+  cacheTag("announcements");
+  cacheLife("hours");
+
+  const generatedAt = Date.now();
+  const db = getDb();
+  if (!db) return { items: [], generatedAt };
+  const snap = await db.collection("announcements").where("isActive", "==", true).orderBy("displayOrder").get();
+  return { items: snap.docs.flatMap((doc) => mapAnnouncement(doc.id, doc.data()) ?? []), generatedAt };
 }

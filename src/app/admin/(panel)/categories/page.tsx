@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CategoryManager } from "@/components/admin/category-manager";
 import { requireAdmin } from "@/lib/auth/session";
 import { listAllCategories, listAllProducts } from "@/services/admin-products";
+import { AdminPageHeader } from "@/components/admin/page-header";
 
 export const metadata: Metadata = { title: "Categories" };
 
@@ -14,10 +15,7 @@ export default async function CategoriesPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Categories</h1>
-        <p className="mt-1 text-muted">Group the menu and choose the pictures shown on the homepage.</p>
-      </div>
+      <AdminPageHeader title="Categories" description="Group the menu and choose the pictures shown on the homepage." />
       <CategoryManager categories={rows} />
     </div>
   );

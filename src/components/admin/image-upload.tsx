@@ -46,7 +46,7 @@ interface ImageUploadProps {
   value: string;
   alt: string;
   onChange: (url: string) => void;
-  folder?: "products" | "categories" | "homepage" | "gallery" | "testimonials";
+  folder?: "products" | "categories" | "homepage" | "gallery" | "testimonials" | "announcements";
   kind?: "image" | "video";
   inputId?: string;
 }
@@ -83,7 +83,7 @@ export function ImageUpload({ value, alt, onChange, folder = "products", kind = 
 
   return (
     <div className="space-y-3">
-      <div className="relative flex aspect-[4/3] max-w-sm items-center justify-center overflow-hidden rounded-md border border-dashed border-line bg-alt">
+      <div className="relative flex aspect-[4/3] max-w-sm items-center justify-center overflow-hidden rounded-sm border border-dashed border-line bg-alt">
         {value && kind === "video" ? (
           <video src={value} controls muted preload="metadata" className="size-full object-cover" />
         ) : value ? (

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Toaster } from "sonner";
+import { ThemedToaster } from "@/components/admin/themed-toaster";
 
 export const metadata: Metadata = {
   title: { default: "Admin", template: "%s | Yanga Cuisine Admin" },
@@ -10,7 +10,7 @@ export default function AdminRootLayout({ children }: { children: React.ReactNod
   return (
     <>
       {children}
-      <Toaster position="top-right" richColors closeButton />
+      <ThemedToaster />
     </>
   );
 }

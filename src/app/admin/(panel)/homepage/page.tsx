@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { HomepageForm } from "@/components/admin/homepage-form";
 import { requireAdmin } from "@/lib/auth/session";
 import { readHomepage } from "@/services/admin-homepage";
+import { AdminPageHeader } from "@/components/admin/page-header";
 
 export const metadata: Metadata = { title: "Homepage" };
 
@@ -11,10 +12,7 @@ export default async function HomepageEditorPage() {
 
   return (
     <div className="space-y-6">
-      <div className="mx-auto max-w-3xl">
-        <h1 className="text-3xl font-bold tracking-tight">Homepage</h1>
-        <p className="mt-1 text-muted">The words and pictures at the top of the website, plus the optional promotion.</p>
-      </div>
+      <div className="mx-auto max-w-3xl"><AdminPageHeader title="Homepage" description="The words and pictures at the top of the website, plus the optional promotion." /></div>
       <HomepageForm initial={content} />
     </div>
   );

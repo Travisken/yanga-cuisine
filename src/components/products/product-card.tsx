@@ -24,7 +24,7 @@ export function ProductCard({ product, whatsappNumber, onViewDetails }: ProductC
   return (
     <article
       className={cn(
-        "group flex flex-col overflow-hidden rounded-md bg-paper text-on-paper",
+        "group flex flex-col overflow-hidden rounded-sm bg-paper text-on-paper",
         !isOrderable(product.availability) && "opacity-75",
       )}
     >
@@ -69,11 +69,11 @@ export function ProductCard({ product, whatsappNumber, onViewDetails }: ProductC
           )}
           {hasVariations && canOrder ? (
             onViewDetails ? (
-              <button type="button" onClick={() => onViewDetails(product)} className="rounded-sm bg-brand px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-accent">
+              <button type="button" onClick={() => onViewDetails(product)} className="rounded-sm bg-brand px-4 py-2 text-sm font-semibold text-on-brand transition-colors hover:bg-accent">
                 Choose
               </button>
             ) : (
-              <Link href="/menu" className="rounded-sm bg-brand px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-accent">
+              <Link href={`/menu?item=${product.slug}`} className="rounded-sm bg-brand px-4 py-2 text-sm font-semibold text-on-brand transition-colors hover:bg-accent">
                 Choose
               </Link>
             )
@@ -82,7 +82,7 @@ export function ProductCard({ product, whatsappNumber, onViewDetails }: ProductC
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-sm bg-brand px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-accent"
+              className="rounded-sm bg-brand px-4 py-2 text-sm font-semibold text-on-brand transition-colors hover:bg-accent"
             >
               Order
             </a>

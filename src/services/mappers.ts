@@ -1,7 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { categoryDocSchema, productDocSchema } from "@/lib/validations/content";
-import type { AdminGalleryItem, Category, Product, Testimonial } from "@/types";
+import type { AdminGalleryItem, Announcement, Category, Product, Testimonial } from "@/types";
 
 /** Validates a Firestore document and converts it to an app type. Returns null (and logs) if invalid. */
 export function mapProduct(id: string, data: unknown): Product | null {
@@ -106,5 +106,55 @@ export function mapTestimonial(id: string, data: unknown): Testimonial | null {
     nameApproved: d.nameApproved === true,
     isActive: d.isActive,
     displayOrder: d.displayOrder,
+  };
+}
+
+const announcementDoc = z.object({
+  type: z.enum(["event", "tickets", "sale", "news"]),
+  title: z.string().min(1),
+  message: z.string().nullish(),
+  ctaMode: z.enum(["none", "link", "whatsapp"]).nullish(),
+  ctaLabel: z.string().nullish(),
+  ctaHref: z.string().nullish(),
+  imageUrl: z.string().nullish(),
+  eventAt: z.string().nullish(),
+  venue: z.string().nullish(),
+  priceNote: z.string().nullish(),
+  startsAt: z.string().nullish(),
+  endsAt: z.string().nullish(),
+  showInBar: z.boolean().nullish(),
+  showOnHome: z.boolean().nullish(),
+  isActive: z.boolean(),
+  displayOrder: z.number(),
+  updatedAt: z.unknown().optional(),
+});
+
+export function mapAnnouncement(id: string, data: unknown): Announcement | null {
+  const parsed = announcementDoc.safeParse(data);
+  if (!parsed.success) {
+    console.error(`Skipping invalid announcement ${id}`, parsed.error.flatten());
+    return null;
+  }
+  const d = parsed.data;
+  const stamp = d.updatedAt as { toMillis?: () => number } | undefined;
+  return {
+    id,
+    type: d.type,
+    title: d.title,
+    message: d.message ?? "",
+    ctaMode: d.ctaMode ?? "none",
+    ctaLabel: d.ctaLabel ?? "",
+    ctaHref: d.ctaHref ?? "",
+    imageUrl: d.imageUrl ?? "",
+    eventAt: d.eventAt || null,
+    venue: d.venue ?? "",
+    priceNote: d.priceNote ?? "",
+    startsAt: d.startsAt || null,
+    endsAt: d.endsAt || null,
+    showInBar: d.showInBar ?? true,
+    showOnHome: d.showOnHome ?? true,
+    isActive: d.isActive,
+    displayOrder: d.displayOrder,
+    rev: typeof stamp?.toMillis === "function" ? stamp.toMillis() : 0,
   };
 }

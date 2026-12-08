@@ -21,15 +21,15 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
           <h2 id="reviews-heading" className="text-4xl font-bold tracking-tight md:text-5xl">What customers say</h2>
           {items.length > 1 && (
             <div className="flex gap-2">
-              <button type="button" aria-label="Previous reviews" onClick={() => scroll(-1)} className="rounded-full border border-line p-2.5 hover:bg-ink hover:text-brand"><ChevronLeft className="size-5" /></button>
-              <button type="button" aria-label="Next reviews" onClick={() => scroll(1)} className="rounded-full border border-line p-2.5 hover:bg-ink hover:text-brand"><ChevronRight className="size-5" /></button>
+              <button type="button" aria-label="Previous reviews" onClick={() => scroll(-1)} className="rounded-full border border-line p-2.5 hover:bg-inverse hover:text-on-inverse"><ChevronLeft className="size-5" /></button>
+              <button type="button" aria-label="Next reviews" onClick={() => scroll(1)} className="rounded-full border border-line p-2.5 hover:bg-inverse hover:text-on-inverse"><ChevronRight className="size-5" /></button>
             </div>
           )}
         </div>
         <ul ref={track} className="no-scrollbar -mx-[var(--page-pad)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--page-pad)] pb-2">
           {items.map((t) => (
             <li key={t.id} className="w-[min(82vw,22rem)] shrink-0 snap-start">
-              <figure className="flex h-full flex-col gap-4 rounded-md border border-line bg-surface p-6">
+              <figure className="flex h-full flex-col gap-4 rounded-sm border border-line bg-surface p-6">
                 {t.rating > 0 && (
                   <p className="flex gap-0.5 text-warning" aria-label={`${t.rating} out of 5 stars`}>
                     {Array.from({ length: t.rating }, (_, i) => <Star key={i} className="size-4 fill-current" aria-hidden />)}

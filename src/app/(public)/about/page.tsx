@@ -1,65 +1,90 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { PageHeader } from "@/components/layout/page-header";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { OrderCta } from "@/components/home/order-cta";
-import { getSettings } from "@/services/content";
+import { WhyUs } from "@/components/about/why-us";
+import { WhatWeServe } from "@/components/about/what-we-serve";
+import { Values } from "@/components/about/values";
+import { AdaptiveVideo } from "@/components/ui/adaptive-video";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { siteUrl } from "@/lib/site-url";
+import { getCategories, getProducts, getSettings } from "@/services/content";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Yanga Cuisine is a food business in Yenagoa, Bayelsa State serving rice, pasta, soups, burgers, snacks and drinks.",
+  description:
+    "Yanga Cuisine is a food business in Yenagoa, Bayelsa State serving rice, pasta, soups, burgers, snacks and drinks.",
   alternates: { canonical: "/about" },
 };
 
-const expectations = [
-  { title: "Order your way", text: "Choose your dishes on the site and send the order on WhatsApp." },
-  { title: "Confirmed with you", text: "We confirm availability, delivery and the total before anything is final." },
-  { title: "Answers from a person", text: "Questions about the menu, delivery or timing go straight to the team." },
-];
-
 export default async function AboutPage() {
-  const settings = await getSettings();
+  const [settings, categories, products] = await Promise.all([getSettings(), getCategories(), getProducts()]);
   const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, "Hello Yanga Cuisine, I have a question.");
+
+  const groups = categories
+    .filter((c) => c.isActive)
+    .sort((a, b) => a.displayOrder - b.displayOrder)
+    .map((category) => ({ category, count: products.filter((p) => p.isActive && p.categoryId === category.id).length }))
+    .filter((g) => g.count > 0);
+  const dishCount = groups.reduce((sum, g) => sum + g.count, 0);
 
   return (
     <>
-      <div className="contour-bg px-[var(--page-pad)] pb-[var(--section-y)] pt-28 md:pt-36">
-        <PageHeader title="About us" intro="Good food from Yenagoa, made for people with things to do." />
-        <div className="mx-auto mt-14 grid max-w-[var(--container)] items-center gap-10 md:grid-cols-2">
-          <div className="space-y-5 text-lg text-muted">
-            <p>
-              Yanga Cuisine serves rice dishes, pasta, soups, yam, snacks, burgers and drinks in Yenagoa, Bayelsa State.
-            </p>
-            <p className="text-2xl font-semibold leading-snug text-ink">
-              Don’t let hunger slow you down. Fuel your body with balanced meals that keep you energized, productive, and ready for whatever the day brings.
-            </p>
-          </div>
-          <div className="relative aspect-[5/4] overflow-hidden rounded-lg ">
-            <Image
-              src="/brand/rice-collage.jpg"
-              alt="Four Yanga Cuisine rice dishes side by side"
-              fill
-              sizes="(min-width:800px) 40vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
-      </div>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }], siteUrl())} />
+      <section className="contour-bg relative isolate overflow-hidden">
+        <div className="mx-auto grid min-h-[650px] max-w-[1440px] items-center px-[var(--page-pad)] pb-16 pt-32 md:grid-cols-2 md:gap-4 md:pb-24 lg:min-h-[740px]">
+          <div className="relative z-20 max-w-xl max-sm:pb-8">
+            <h1 className="anim-rise text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
+              Good food.
+              <br />
+              <span className="text-accent-text">Good mood.</span>
+              <br />
+              Every time.
+            </h1>
 
-      <section className="bg-alt px-[var(--page-pad)] py-[var(--section-y)]" aria-labelledby="expect-heading">
-        <div className="mx-auto max-w-[var(--container)]">
-          <h2 id="expect-heading" className="mb-10 text-4xl font-bold tracking-tight md:text-5xl">What to expect</h2>
-          <div className="grid gap-px overflow-hidden rounded-md border border-line bg-line md:grid-cols-3">
-            {expectations.map((e) => (
-              <div key={e.title} className="bg-main p-6">
-                <h3 className="text-xl font-semibold">{e.title}</h3>
-                <p className="mt-2 text-muted">{e.text}</p>
+            <p className="anim-rise mt-7 max-w-lg text-base leading-8 text-muted sm:text-lg" style={{ "--d": "150ms" } as React.CSSProperties}>
+              At Yanga Cuisine, we believe every meal should be something to look forward to. From delicious rice and pasta to
+              satisfying soups, burgers and snacks, we bring great taste and quality to your table.
+            </p>
+
+            <div className="anim-rise mt-9 flex flex-wrap items-center gap-4" style={{ "--d": "300ms" } as React.CSSProperties}>
+              <Link
+                href="/menu"
+                className="group inline-flex items-center gap-3 rounded-sm bg-accent px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-inverse hover:text-on-inverse"
+              >
+                Explore our menu
+                <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" aria-hidden />
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-sm border border-ink/50 px-7 py-4 text-sm font-semibold transition-colors hover:bg-inverse hover:text-on-inverse"
+              >
+                Get in touch
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-2xl md:absolute md:inset-y-0 md:right-0 md:my-auto md:flex md:h-full md:w-[52%] md:max-w-none md:items-center">
+            <div className="relative w-full overflow-hidden md:h-full">
+              <div className="relative aspect-[4/3] w-full overflow-hidden md:aspect-auto md:h-full [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_88%,transparent_100%)] md:[mask-image:linear-gradient(to_right,transparent_0%,black_22%,black_100%)]">
+                <AdaptiveVideo
+                  src="/brand/about.mp4"
+                  poster="/brand/about.jpg"
+                  label="Yanga Cuisine food and kitchen video"
+                  priority
+                  sizes="(min-width:768px) 52vw, 100vw"
+                />
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
+      <WhatWeServe categories={groups} dishCount={dishCount} />
+      <WhyUs dishCount={dishCount} categoryNames={groups.map((g) => g.category.name)} />
+      <Values />
       <OrderCta whatsappUrl={whatsappUrl} />
     </>
   );

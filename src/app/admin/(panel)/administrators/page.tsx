@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AdministratorsManager } from "@/components/admin/administrators-manager";
 import { requireAdmin } from "@/lib/auth/session";
 import { listAdmins } from "@/services/admin-users";
+import { AdminPageHeader } from "@/components/admin/page-header";
 
 export const metadata: Metadata = { title: "Administrators" };
 
@@ -11,10 +12,7 @@ export default async function AdministratorsPage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Administrators</h1>
-        <p className="mt-1 text-muted">Who can sign in to this dashboard, and what they can do. Role changes sign the person out so the new access applies immediately.</p>
-      </div>
+      <AdminPageHeader title="Administrators" description="Who can sign in to this dashboard, and what they can do. Role changes sign the person out so the new access applies immediately." />
       <AdministratorsManager admins={admins} currentUid={me.uid} />
     </div>
   );

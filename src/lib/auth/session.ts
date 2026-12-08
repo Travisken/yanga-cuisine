@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { z } from "zod";
 import { getAdminAuth, getDb } from "@/lib/firebase/admin";
 import { can, ROLES, type Permission, type Role } from "@/lib/permissions";
@@ -38,18 +39,27 @@ export async function loadAdminRecord(uid: string, fallbackEmail = ""): Promise<
   return { uid, email, displayName: parsed.data.displayName || email, role: parsed.data.role };
 }
 
+
 export const getCurrentAdmin = cache(async (): Promise<AdminUser | null> => {
   const auth = getAdminAuth();
   if (!auth) return null;
+
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token) return null;
+
   try {
+    // Firebase's verification uses Date.now() internally.
+    // Run it only when an actual request is being processed.
+    await connection();
+
     const decoded = await auth.verifySessionCookie(token, true);
+
     return await loadAdminRecord(decoded.uid, decoded.email ?? "");
   } catch {
     return null;
   }
 });
+
 
 /** Call at the top of every admin page and action. Redirects when signed out or not permitted. */
 export async function requireAdmin(permission: Permission = "dashboard.view"): Promise<AdminUser> {

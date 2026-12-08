@@ -60,3 +60,10 @@ firestore.rules · firestore.indexes.json · scripts/ · docs/
 - **Deleting** a product, gallery item or review does not delete the file from Cloudinary.
 - **Logo** is a provisional trace of the Instagram wordmark; replace `public/brand/logo.svg` with the original.
 - Colours were sampled by eye from screenshots; see `BRAND_GUIDELINES.md`.
+
+
+## Themes, banners and performance
+
+- **Dark / light mode**: colours are tokens in `src/app/globals.css` (`:root` = dark, `[data-theme="light"]` = light). The toggle (`components/theme`) is on the website and the admin and remembers the choice. Use `data-theme="dark"` on any element that must stay dark in both modes.
+- **Banners & events**: managed at `/admin/announcements`. They show in a slim top bar and in "What's on" on the homepage, can be scheduled, and hide automatically after an event.
+- **Slow networks**: fonts are self-hosted (`src/app/fonts`), hero animation is plain CSS, videos only load when near the screen and are skipped on Data Saver / 2G, the map loads on tap, the dish dialog and gallery viewer load on first use, and `public/sw.js` caches visited pages and shows `/offline` when there is no signal.

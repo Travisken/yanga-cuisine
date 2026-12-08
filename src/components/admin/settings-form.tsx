@@ -9,10 +9,10 @@ import { settingsInputSchema } from "@/lib/validations/settings";
 import type { SiteSettings } from "@/types";
 import { cn } from "@/lib/utils";
 
-type Values = Required<Omit<SiteSettings, "openingHours">> & { openingHours: { label: string; hours: string }[] };
+type Values = Required<Omit<SiteSettings, "openingHours" | "mapEmbedUrl">> & { openingHours: { label: string; hours: string }[] };
 
 const control = "w-full rounded-sm border bg-surface px-3 py-2.5 text-sm";
-const card = "space-y-5 rounded-md border border-line bg-surface p-5 md:p-6";
+const card = "space-y-5 rounded-sm border border-line bg-surface p-5 md:p-6";
 
 function normalise(s: SiteSettings): Values {
   return {
@@ -158,7 +158,7 @@ export function SettingsForm({ initial }: { initial: SiteSettings }) {
         {text("seoDescription", "Default description", { multiline: true, hint: "Under 160 characters. Leave blank to use the short description." })}
       </section>
 
-      <div className="sticky bottom-0 -mx-4 flex justify-end gap-3 border-t border-line bg-main/95 px-4 py-4 backdrop-blur md:mx-0 md:rounded-md md:border">
+      <div className="sticky bottom-0 -mx-4 flex justify-end gap-3 border-t border-line bg-main/95 px-4 py-4 backdrop-blur md:mx-0 md:rounded-sm md:border">
         <Link href="/" target="_blank" className="rounded-sm border border-line px-5 py-2.5 text-sm font-semibold hover:bg-alt">Preview website</Link>
         <button type="submit" disabled={saving} className="rounded-sm bg-accent px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand disabled:opacity-60">
           {saving ? "Saving…" : "Save changes"}

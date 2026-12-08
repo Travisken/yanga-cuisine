@@ -14,7 +14,7 @@ export default async function NewProductPage() {
     <div className="space-y-6">
       <h1 className="mx-auto max-w-3xl text-3xl font-bold tracking-tight">Add product</h1>
       {categories.length === 0 ? (
-        <p className="mx-auto max-w-3xl rounded-md border border-line bg-surface p-6 text-muted">
+        <p className="mx-auto max-w-3xl rounded-sm border border-line bg-surface p-6 text-muted">
           Create at least one category first (run <code>npm run seed</code> to load the starter categories).
         </p>
       ) : (

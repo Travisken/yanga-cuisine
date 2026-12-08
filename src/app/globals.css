@@ -2,39 +2,111 @@
 
 /*
   Yanga Cuisine design tokens.
+
+  DARK is the original brand look (oxblood to near-black) and is the default.
+  LIGHT is an alternative palette built from the same brand colours.
+  The theme is chosen by the `data-theme` attribute on <html> (set before first paint by the inline
+  script in app/layout.tsx and switched by components/theme/theme-toggle.tsx).
+
+  Any element can force a palette for itself and its children with data-theme="dark" or "light"
+  (used for the footer, image overlays, the lightbox and other panels that are always dark).
+
   Hex values are sampled by eye from Instagram screenshots and are PROVISIONAL.
   Replace them here once the official logo/brand palette is supplied.
 */
-:root {
+
+/* ---------- DARK (default) ---------- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
   /* Brand */
-  --brand-primary: #6b0f0f;      /* oxblood, top of Instagram backgrounds */
-  --brand-secondary: #1e0404;    /* near-black red, bottom of backgrounds */
-  --brand-accent: #d93a3a;       /* signal red, "MENU" lettering */
-  --brand-accent-text: #ee6a6a;  /* lighter red for small text on dark backgrounds (contrast 6.4:1) */
+  --brand-primary: #6b0f0f; /* oxblood, top of Instagram backgrounds */
+  --brand-secondary: #1e0404; /* near-black red, bottom of backgrounds */
+  --brand-accent: #d93a3a; /* signal red, "MENU" lettering */
+  --brand-accent-text: #ee6a6a; /* lighter red for small text on dark backgrounds (6.4:1) */
 
   /* Surfaces */
   --bg-main: #1e0404;
   --bg-secondary: #2a0707;
   --surface: #351010;
-  --surface-light: #ede9e4;      /* price tags, product cards */
+  --surface-light: #ede9e4; /* price tags, product cards ("paper") */
+  --paper-edge: transparent; /* hairline around paper cards (only needed on light) */
   --frame: #5c0d0d;
+
+  /* Page background gradient */
+  --page-top: #6b0f0f;
+  --page-bottom: #1e0404;
 
   /* Text */
   --text-main: #ede9e4;
   --text-muted: #b9a9a3;
   --text-on-light: #2a0707;
 
+  /* Inverse = a button or chip that flips against the page (light on dark, dark on light) */
+  --inverse: #ede9e4;
+  --on-inverse: #6b0f0f;
+  /* Text on a brand-coloured (oxblood) fill: same in both themes */
+  --on-brand: #ede9e4;
+  /* Active navigation pill */
+  --pill-bg: #ffffff;
+  --pill-fg: #d93a3a;
+
   --border: rgb(237 233 228 / 0.14);
+
+  /* Signature contour lines */
+  --contour-url: url("/brand/contour.svg");
 
   /* Status */
   --success: #3f9d6b;
   --warning: #d9a13a;
   --error: #ef5b5b;
+}
 
+/* ---------- LIGHT ---------- */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --brand-primary: #6b0f0f;
+  --brand-secondary: #1e0404;
+  --brand-accent: #c8312f; /* slightly deeper so white text on it reaches 5.3:1 */
+  --brand-accent-text: #a82323; /* small red text on cream (6.7:1) */
+
+  --bg-main: #fbf6f1;
+  --bg-secondary: #f3e9e1;
+  --surface: #ffffff;
+  --surface-light: #ffffff;
+  --paper-edge: rgb(42 10 10 / 0.1);
+  --frame: #6b0f0f;
+
+  --page-top: #f2ddd5;
+  --page-bottom: #fbf6f1;
+
+  --text-main: #2a0a0a;
+  --text-muted: #6a5651;
+  --text-on-light: #2a0707;
+
+  --inverse: #2a0a0a;
+  --on-inverse: #fbf6f1;
+  --on-brand: #ede9e4;
+  --pill-bg: #6b0f0f;
+  --pill-fg: #ffffff;
+
+  --border: rgb(42 10 10 / 0.14);
+
+  --contour-url: url("/brand/contour-light.svg");
+
+  /* Re-valued so text on cream and white passes 4.5:1 */
+  --success: #17703f;
+  --warning: #8a5a00;
+  --error: #c62828;
+}
+
+:root {
   /* Shape: one radius scale, used consistently */
-  --radius-sm: 0.5rem;   /* inputs, chips, price tags */
-  --radius-md: 1rem;     /* cards, modals */
-  --radius-lg: 1.75rem;  /* image frames, hero media */
+  --radius-sm: 0.5rem; /* inputs, chips, price tags */
+  --radius-md: 1rem; /* cards, modals */
+  --radius-lg: 1.75rem; /* image frames, hero media */
 
   /* Layout */
   --page-pad: clamp(1rem, 4vw, 3rem);
@@ -51,10 +123,16 @@
   --color-alt: var(--bg-secondary);
   --color-surface: var(--surface);
   --color-paper: var(--surface-light);
+  --color-paper-edge: var(--paper-edge);
   --color-frame: var(--frame);
   --color-ink: var(--text-main);
   --color-muted: var(--text-muted);
   --color-on-paper: var(--text-on-light);
+  --color-inverse: var(--inverse);
+  --color-on-inverse: var(--on-inverse);
+  --color-on-brand: var(--on-brand);
+  --color-pill: var(--pill-bg);
+  --color-on-pill: var(--pill-fg);
   --color-line: var(--border);
   --color-success: var(--success);
   --color-warning: var(--warning);
@@ -62,32 +140,72 @@
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
-  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-sans:
+    var(--font-outfit), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
   background: var(--bg-main);
+  /* Stops iOS from inflating text when the phone rotates */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
-  background: linear-gradient(180deg, var(--brand-primary) 0%, var(--bg-main) 70%) fixed;
+  position: relative;
+  min-height: 100vh;
   color: var(--text-main);
-  font-family: var(--font-sans);
+  font-family:
+    var(--font-outfit),
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
+/*
+  Page gradient. A fixed pseudo-element is far cheaper to scroll than `background-attachment: fixed`,
+  which forces a repaint on every scroll frame on phones.
+*/
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    var(--page-top) 0%,
+    var(--page-bottom) 70%
+  );
+  pointer-events: none;
+}
+
+::selection {
+  background: var(--brand-accent);
+  color: #fff;
+}
+
 /* Signature device: topographic contour lines */
-.contour-bg {
-  position: relative;
-  isolation: isolate;
+@layer components {
+  /* In the components layer so utilities like `absolute` or `fixed` on the same element still win. */
+  .contour-bg {
+    position: relative;
+    isolation: isolate;
+  }
 }
 .contour-bg::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("/brand/contour.svg") center / cover no-repeat;
+  background: var(--contour-url) center / cover no-repeat;
   pointer-events: none;
 }
 
@@ -104,49 +222,381 @@ body {
   outline-offset: 3px;
 }
 
+/* Logo swaps with the theme: white wordmark on dark, oxblood wordmark on light.
+   An ancestor with data-theme="dark" (e.g. the footer) keeps the white one. */
+.logo-on-light {
+  display: none;
+}
+[data-theme="light"] .logo-on-dark {
+  display: none;
+}
+[data-theme="light"] .logo-on-light {
+  display: inline-block;
+}
+[data-theme="dark"] .logo-on-dark {
+  display: inline-block;
+}
+[data-theme="dark"] .logo-on-light {
+  display: none;
+}
+
+/* Theme toggle icons: pure CSS so there is no flash while the page hydrates */
+.theme-icon-light {
+  display: none;
+}
+[data-theme="light"] .theme-icon-dark {
+  display: none;
+}
+[data-theme="light"] .theme-icon-light {
+  display: inline-block;
+}
+
+/* Short colour fade while the theme is being switched (class is added and removed by use-theme.ts) */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease,
+    fill 250ms ease !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-/* Dialog transitions (opacity + scale only, so they never fight positioning transforms) */
-@keyframes dialog-in { from { opacity: 0; scale: 0.97; } to { opacity: 1; scale: 1; } }
-@keyframes dialog-out { from { opacity: 1; scale: 1; } to { opacity: 0; scale: 0.97; } }
-@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
-.dialog-overlay[data-state="open"] { animation: fade-in 180ms ease-out; }
-.dialog-overlay[data-state="closed"] { animation: fade-out 140ms ease-in; }
-.dialog-content[data-state="open"] { animation: dialog-in 200ms ease-out; }
-.dialog-content[data-state="closed"] { animation: dialog-out 140ms ease-in; }
+/* ==========================================================================
+   Sheet: bottom sheet on mobile, right-side panel from 640px up.
+   Used by the Category and Announcement editors (Radix Dialog.Content with
+   className "sheet-content", plus "sheet-content--wide" for the banners form).
 
-.no-scrollbar { scrollbar-width: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
+   Positioning lives here, in unlayered CSS, so it beats Tailwind utilities
+   (which sit in a cascade layer) and any leftover global dialog rules.
+   ========================================================================== */
 
-/* Admin: a light working surface that reuses the same semantic tokens, re-valued for this scope */
-.admin-root {
-  --bg-main: #f6f3f1;
-  --bg-secondary: #ece7e4;
-  --surface: #ffffff;
-  --text-main: #1f1716;
-  --text-muted: #6d605c;
-  --border: rgb(31 23 22 / 0.14);
-  /* Status colours re-valued so text on light surfaces passes 4.5:1 */
-  --error: #c62828;
-  --success: #1b7a4a;
-  --warning: #8a5a00;
-  --brand-accent-text: #a82424;
-  background: var(--bg-main);
-  color: var(--text-main);
-  min-height: 100vh;
+/* Position and size: mobile first (bottom sheet) */
+/* div.sheet-content[role="dialog"] {
+  position: fixed;
+  z-index: 50;
+  top: auto;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  max-height: 92dvh;
+  margin: 0;
+  padding: 0;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1rem 1rem 0 0;
+} */
+
+/* Desktop: right-side sheet */
+@media (min-width: 640px) {
+  /* div.sheet-content[role="dialog"] {
+    top: 0;
+    bottom: 0;
+    left: auto;
+    right: 0;
+    width: 28rem;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+  }
+
+  Wider panel for the banners form
+  div.sheet-content.sheet-content--wide[role="dialog"] {
+    width: 34rem;
+  } */
 }
-@keyframes drawer-in { from { translate: -100% 0; } to { translate: 0 0; } }
-@keyframes drawer-out { from { translate: 0 0; } to { translate: -100% 0; } }
-.drawer-content[data-state="open"] { animation: drawer-in 220ms ease-out; }
-.drawer-content[data-state="closed"] { animation: drawer-out 160ms ease-in; }
-@keyframes slide-right-in { from { translate: 100% 0; } to { translate: 0 0; } }
-@keyframes slide-right-out { from { translate: 0 0; } to { translate: 100% 0; } }
-.drawer-right[data-state="open"] { animation: slide-right-in 220ms ease-out; }
-.drawer-right[data-state="closed"] { animation: slide-right-out 160ms ease-in; }
+
+/* Overlay */
+.sheet-overlay[data-state="open"] {
+  animation: sheet-fade-in 200ms ease-out;
+}
+.sheet-overlay[data-state="closed"] {
+  animation: sheet-fade-out 160ms ease-in forwards;
+}
+
+/* Mobile: slide up from bottom */
+.sheet-content[data-state="open"] {
+  animation: sheet-up-in 280ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.sheet-content[data-state="closed"] {
+  animation: sheet-up-out 200ms ease-in forwards;
+}
+
+/* Desktop: slide in from right */
+@media (min-width: 640px) {
+  .sheet-content[data-state="open"] {
+    animation: sheet-right-in 300ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .sheet-content[data-state="closed"] {
+    animation: sheet-right-out 220ms ease-in forwards;
+  }
+}
+
+@keyframes sheet-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sheet-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sheet-up-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes sheet-up-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-right-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes sheet-right-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-overlay,
+  .sheet-content {
+    animation-duration: 1ms !important;
+  }
+}
+
+/* Dialog transitions (opacity + scale only, so they never fight positioning transforms) */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes dialog-out {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.dialog-overlay[data-state="open"] {
+  animation: fade-in 180ms ease-out;
+}
+.dialog-overlay[data-state="closed"] {
+  animation: fade-out 140ms ease-in;
+}
+.dialog-content[data-state="open"] {
+  animation: dialog-in 200ms ease-out;
+}
+.dialog-content[data-state="closed"] {
+  animation: dialog-out 140ms ease-in;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Admin: uses the same tokens as the public site, so the theme toggle covers both. */
+.admin-root {
+  min-height: 100vh;
+  color: var(--text-main);
+}
+@keyframes drawer-in {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes drawer-out {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -100% 0;
+  }
+}
+.drawer-content[data-state="open"] {
+  animation: drawer-in 220ms ease-out;
+}
+.drawer-content[data-state="closed"] {
+  animation: drawer-out 160ms ease-in;
+}
+@keyframes slide-right-in {
+  from {
+    translate: 100% 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes slide-right-out {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 100% 0;
+  }
+}
+.drawer-right[data-state="open"] {
+  animation: slide-right-in 220ms ease-out;
+}
+.drawer-right[data-state="closed"] {
+  animation: slide-right-out 160ms ease-in;
+}
+
+/*
+  Entrance animations that run in plain CSS, so the hero is visible and animates on the very first
+  paint, before any JavaScript has downloaded (important on slow connections).
+*/
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94) rotate(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-rise {
+  animation: rise 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.anim-pop {
+  animation: pop 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal, where the browser supports scroll-driven animations. Elsewhere content is simply visible. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
+}
+
+/* Skip painting sections that are far below the viewport until the visitor scrolls near them. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+@keyframes gallery-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.gallery-track {
+  animation: gallery-marquee 45s linear infinite;
+  will-change: transform;
+}
+
+.gallery-marquee:hover .gallery-track,
+.gallery-marquee:focus-within .gallery-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-track {
+    animation: none;
+  }
+}
+
+/* Visitors who asked their device to save data get a calmer page: no marquee. */
+@media (prefers-reduced-data: reduce) {
+  .gallery-track {
+    animation: none;
+  }
+}
+
+/* A visitor dismissed the announcement bar (set before first paint by a tiny script in the public layout). */
+html[data-announce-hidden] [data-announce-bar] {
+  display: none;
+}
+html[data-announce-hidden] [data-site-header] {
+  top: 0 !important;
+}

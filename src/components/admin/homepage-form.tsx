@@ -10,7 +10,7 @@ import type { HomepageContent } from "@/types";
 import { cn } from "@/lib/utils";
 
 const control = "w-full rounded-sm border bg-surface px-3 py-2.5 text-sm";
-const card = "space-y-5 rounded-md border border-line bg-surface p-5 md:p-6";
+const card = "space-y-5 rounded-sm border border-line bg-surface p-5 md:p-6";
 
 type TextKey = {
   [K in keyof HomepageContent]: HomepageContent[K] extends string ? K : never;
@@ -114,7 +114,7 @@ export function HomepageForm({ initial }: { initial: HomepageContent }) {
 
       <p className="text-sm text-muted">Best sellers are chosen on each product (Products, then Edit, then “Best seller”). Gallery and testimonials have their own sections.</p>
 
-      <div className="sticky bottom-0 -mx-4 flex justify-end gap-3 border-t border-line bg-main/95 px-4 py-4 backdrop-blur md:mx-0 md:rounded-md md:border">
+      <div className="sticky bottom-0 -mx-4 flex justify-end gap-3 border-t border-line bg-main/95 px-4 py-4 backdrop-blur md:mx-0 md:rounded-sm md:border">
         <Link href="/" target="_blank" className="rounded-sm border border-line px-5 py-2.5 text-sm font-semibold hover:bg-alt">Preview website</Link>
         <button type="submit" disabled={saving} className="rounded-sm bg-accent px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand disabled:opacity-60">
           {saving ? "Saving…" : "Save changes"}

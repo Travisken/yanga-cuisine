@@ -20,7 +20,7 @@ export function CategoryShowcase({ categories }: { categories: Category[] }) {
               key={c.id}
               href={`/menu?category=${c.slug}`}
               className={cn(
-                "group relative flex min-h-36 items-end overflow-hidden rounded-md border border-line",
+                "group relative flex min-h-36 items-end overflow-hidden rounded-sm border border-line",
                 i === 0 && "lg:col-span-2 lg:row-span-2",
               )}
             >

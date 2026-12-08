@@ -52,7 +52,7 @@ function InviteDialog({ onClose }: { onClose: () => void }) {
     <Dialog.Root open onOpenChange={(o) => !o && !busy && onClose()}>
       <Dialog.Portal>
         <Dialog.Overlay className="dialog-overlay fixed inset-0 z-50 bg-black/60" />
-        <Dialog.Content className="dialog-content admin-root fixed left-1/2 top-1/2 z-50 max-h-[92vh] w-[min(94vw,30rem)] -translate-x-1/2 -translate-y-1/2 !min-h-0 overflow-y-auto rounded-md border border-line p-6 shadow-xl">
+        <Dialog.Content className="dialog-content bg-main text-ink fixed left-1/2 top-1/2 z-50 max-h-[92vh] w-[min(94vw,30rem)] -translate-x-1/2 -translate-y-1/2 !min-h-0 overflow-y-auto rounded-sm border border-line p-6 shadow-xl">
           <Dialog.Title className="text-xl font-bold">{link ? "Administrator created" : "Invite administrator"}</Dialog.Title>
           {link ? (
             <div className="mt-4 space-y-4">
@@ -126,7 +126,7 @@ export function AdministratorsManager({ admins, currentUid }: { admins: AdminRec
         </button>
       </div>
 
-      <div className="overflow-x-auto rounded-md border border-line bg-surface">
+      <div className="overflow-x-auto rounded-sm border border-line bg-surface">
         <table className="w-full min-w-[44rem] text-left text-sm">
           <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
             <tr><th className="px-4 py-3 font-semibold">Name</th><th className="px-4 py-3 font-semibold">Role</th><th className="px-4 py-3 font-semibold">Status</th><th className="px-4 py-3 text-right font-semibold">Actions</th></tr>
